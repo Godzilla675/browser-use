@@ -73,6 +73,10 @@ class ChatOpenAI(BaseChatModel):
 			'gpt-5',
 			'gpt-5-mini',
 			'gpt-5-nano',
+			# Gemini models when used through OpenAI-compatible endpoints (e.g., gemini-cli-openai)
+			'gemini-2.5-pro',
+			'gemini-2.5-flash',
+			'gemini-2.5-flash-lite',
 		]
 	)
 
