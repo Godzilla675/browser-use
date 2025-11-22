@@ -42,7 +42,7 @@ class TestGeminiReasoningModels:
 		llm = ChatOpenAI(model=model_name, api_key='dummy-key', reasoning_effort='low')
 
 		# Check if the model would be detected as a reasoning model
-		# This mirrors the logic in ainvoke() at line 191-192
+		# This mirrors the logic used in the ainvoke method
 		is_reasoning_model = llm.reasoning_models and any(str(m).lower() in str(llm.model).lower() for m in llm.reasoning_models)
 
 		assert is_reasoning_model, f'{model_name} should be detected as a reasoning model'
@@ -52,7 +52,7 @@ class TestGeminiReasoningModels:
 		llm = ChatOpenAI(model='o1', api_key='dummy-key')
 
 		assert llm.reasoning_models is not None
-		openai_models = ['o1', 'o1-pro', 'o3', 'o3-mini', 'o4-mini', 'gpt-5', 'gpt-5-mini', 'gpt-5-nano']
+		openai_models = ['o1', 'o1-pro', 'o3', 'o3-mini', 'o3-pro', 'o4-mini', 'gpt-5', 'gpt-5-mini', 'gpt-5-nano']
 
 		for model in openai_models:
 			assert model in llm.reasoning_models, f'{model} should still be in reasoning_models list'
